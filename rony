@@ -1,0 +1,136 @@
+
+import java.util.Scanner;
+
+// Abstraction
+abstract class Travel {
+
+    // Encapsulation
+    private String name;
+    private int distance;
+
+    public Travel(String name, int distance) {
+        this.name = name;
+        this.distance = distance;
+    }
+
+    // Encapsulation (getters)
+    public String getName() { return name; }
+    public int getDistance() { return distance; }
+
+    // Abstract methods → Abstraction + Runtime Polymorphism
+    public abstract int calculateCost();
+    public abstract String getType();
+    public abstract double estimateTime();
+    public abstract String getFareCategory();
+}
+
+// Inheritance + Polymorphism
+class Bus extends Travel {
+
+    public Bus(String name, int distance) {
+        super(name, distance);
+    }
+
+    public int calculateCost() {
+        return getDistance() * 2;
+    }
+
+    public String getType() {
+        return "Bus";
+    }
+
+    public double estimateTime() {
+        return getDistance() / 40.0;
+    }
+
+    public String getFareCategory() {
+        return "Cheap";
+    }
+}
+
+class Train extends Travel {
+
+    public Train(String name, int distance) {
+        super(name, distance);
+    }
+
+    public int calculateCost() {
+        return getDistance() * 5;
+    }
+
+    public String getType() {
+        return "Train";
+    }
+
+    public double estimateTime() {
+        return getDistance() / 80.0;
+    }
+
+    public String getFareCategory() {
+        return "Moderate";
+    }
+}
+
+class Flight extends Travel {
+
+    public Flight(String name, int distance) {
+        super(name, distance);
+    }
+
+    public int calculateCost() {
+        return getDistance() * 10;
+    }
+
+    public String getType() {
+        return "Flight";
+    }
+
+    public double estimateTime() {
+        return getDistance() / 600.0;
+    }
+
+    public String getFareCategory() {
+        return "Expensive";
+    }
+}
+
+// Main class
+public class TravelPlanner {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter traveler name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter distance (km): ");
+        int distance = sc.nextInt();
+
+        System.out.println("Choose Transport:");
+        System.out.println("1. Bus  2. Train  3. Flight");
+        int choice = sc.nextInt();
+
+        // Runtime Polymorphism
+        Travel t;
+
+        if (choice == 1) {
+            t = new Bus(name, distance);
+        } else if (choice == 2) {
+            t = new Train(name, distance);
+        } else {
+            t = new Flight(name, distance);
+        }
+
+        // Output
+        System.out.println("\n--- Travel Details ---");
+        System.out.println("Name: " + t.getName());
+        System.out.println("Distance: " + t.getDistance() + " km");
+        System.out.println("Transport: " + t.getType());
+        System.out.println("Fare: " + t.getFareCategory());
+        System.out.println("Estimated Time: " + t.estimateTime() + " hours");
+        System.out.println("Total Cost: " + t.calculateCost());
+
+        sc.close();
+    }
+}
+
